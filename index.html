@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="logo">💱 Currency<span>Flow</span></div>
+        <div class="status">
+            <span class="status-dot"></span>
+            Онлайн-конвертер
+        </div>
+    </header>
+
+    <main>
+        <section class="converter">
+            <div class="top">
+                <span class="tag">CURRENCY EXCHANGE</span>
+                <h1>Конвертер валют</h1>
+                <p>Быстро и удобно переводите деньги<br>по актуальному курсу валют.</p>
+            </div>
+
+            <form id="converterForm">
+
+                <div class="input-group">
+                    <label for="amount">У меня есть</label>
+                    <div class="currency-box">
+                        <input
+                            type="number"
+                            id="amount"
+                            value="100"
+                            min="0"
+                            step="any"
+                            placeholder="Введите сумму"
+                            required
+                        >
+                        <select id="fromCurrency"></select>
+                    </div>
+                </div>
+
+                <div class="swap-container">
+                    <div class="line"></div>
+                    <button type="button" id="swapButton" title="Поменять валюты местами">
+                        ⇅
+                    </button>
+                    <div class="line"></div>
+                </div>
+
+                <div class="input-group">
+                    <label for="toCurrency">Хочу получить</label>
+                    <div class="currency-box">
+                        <div class="result" id="result">Загрузка...</div>
+                        <select id="toCurrency"></select>
+                    </div>
+                </div>
+
+                <button type="submit" class="convert-button" id="convertButton">
+                    Конвертировать <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="rate-info">
+                <div>
+                    <span class="rate-icon">↗</span>
+                    <span id="rateText">Получение курса...</span>
+                </div>
+                <p id="dateText">Данные загружаются</p>
+            </div>
+
+            <div id="errorMessage"></div>
+        </section>
+
+        <p class="footer">
+            Powered by <a href="https://frankfurter.dev/" target="_blank">Frankfurter API</a>
+            · Бесплатные курсы валют
+        </p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
